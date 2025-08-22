@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Sphere</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrapper">
+    <h1>🌌 Task Sphere</h1>
+
+    <!-- Task Input -->
+    <div class="task-input">
+      <input type="text" id="taskBox" placeholder="Task title">
+      <input type="date" id="dateBox">
+      <input type="time" id="timeBox">
+      <select id="priorityBox">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+      <button onclick="addTask()">Add Task</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <input type="text" id="searchBox" placeholder="🔍 Search tasks...">
+      <select id="statusBox" onchange="applyFilters()">
+        <option value="All">All Status</option>
+        <option value="Completed">Completed</option>
+        <option value="Pending">Pending</option>
+      </select>
+      <input type="date" id="filterDate" onchange="applyFilters()">
+      <select id="priorityFilter" onchange="applyFilters()">
+        <option value="All">All Priorities</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+      <button class="clear-btn" onclick="clearFilters()">Clear Filters</button>
+    </div>
+
+    <!-- Task List -->
+    <ul id="taskList"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
